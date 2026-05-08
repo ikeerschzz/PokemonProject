@@ -2,14 +2,14 @@ package clasesJuego;
 
 public class Combate {
 
-    private String entrenador1;
-    private String entrenador2;
+    private Entrenador entrenador1;
+    private Entrenador entrenador2;
     private int turnoActual; // 1 o 2
     private String ganador;
 
     // Constructor de la clase Combate.java
     
-    public Combate(String entrenador1, String entrenador2) {
+    public Combate(Entrenador entrenador1, Entrenador entrenador2) {
         this.entrenador1 = entrenador1;
         this.entrenador2 = entrenador2;
         this.turnoActual = 1; // Comienza atacando el jugador 1
@@ -58,23 +58,44 @@ public class Combate {
     	return multiplicadorDaño;
     }
     
+    public boolean detectarFinalCombate(Entrenador entrenador) {
+    	
+    	for(Pokemon pokemon : entrenador.getEquipo()) {
+    		if(!detectarDebilitado(pokemon)) {
+    			return false;
+    		}
+    	}
+    	return true;
+    }
+    
+    public void determinarGanador() {
+    	
+    	if (detectarFinalCombate(entrenador1)) {
+    		ganador = entrenador2.getNombre();
+    	} else if (detectarFinalCombate(entrenador2)) {
+    		ganador = entrenador1.getNombre();
+    	} else {
+    		ganador = null;
+    	}
+    	
+    }
     
 
-    // Getters y setters de la información de Combate
+    // Getters y setters de la información de  la clase Combate.java
     
-    public String getEntrenador1() {
+    public Entrenador getEntrenador1() {
     	return entrenador1;
     	}
     
-    public void setEntrenador1(String entrenador1) {
+    public void setEntrenador1(Entrenador entrenador1) {
     	this.entrenador1 = entrenador1;
     	}
 
-    public String getEntrenador2() {
+    public Entrenador getEntrenador2() {
     	return entrenador2;
     	}
     
-    public void setEntrenador2(String entrenador2) {
+    public void setEntrenador2(Entrenador entrenador2) {
     	this.entrenador2 = entrenador2;
     	}
 

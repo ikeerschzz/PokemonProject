@@ -57,17 +57,23 @@ public class Pokemon {
     // Método para reducir el daño teniendo en cuenta la compatibilidad de tipos
     // También debilita pokemons si el daño causado es mayor a la vida actual
     
-    public void recibirDano(Movimiento movimiento, Pokemon pokemonRecibe, Combate turno) {
+    public void recibirDano(Movimiento movimiento, Combate turno) {
     	
-    	int danioCausado = turno.calcularDanioTurno(movimiento, pokemonRecibe);
+    	int danioCausado = turno.calcularDanioTurno(movimiento, this);
     	
-    	if(danioCausado > pokemonRecibe.getVidaActual()) {
-    		pokemonRecibe.setVidaActual(0);
+    	if (danioCausado == 0) {
+    		System.out.println(this.getNombre() + " es inmune al movimiento " + movimiento.getNombre());	
+    	}
+    	
+    	else if(danioCausado > this.getVidaActual()) {
+    		this.setVidaActual(0);
     		System.out.println("El ataque ha causado " + danioCausado + " de daño!");
+    		System.out.println(this.getNombre() + " se ha debilitado!");
+    		this.setEstado(estado.DEBILITADO);
     	}
     	
     	else {
-    		pokemonRecibe.setVidaActual(pokemonRecibe.getVidaActual() - danioCausado);
+    		this.setVidaActual(this.getVidaActual() - danioCausado);
     		System.out.println("El ataque ha causado " + danioCausado + " de daño!");
     	}
     	
