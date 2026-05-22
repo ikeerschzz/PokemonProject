@@ -11,7 +11,7 @@ public class Pokemon {
     private int vidaActual;
     private int defensa;
     private Estado estado;
-    private ArrayList<String> movimientos;
+    private ArrayList<Movimiento> movimientos;
 
     // Constructor de la clase Pokemon.java
     
@@ -25,12 +25,21 @@ public class Pokemon {
         this.movimientos = new ArrayList<>();
     }
     
+    public Pokemon(Pokemon pokemonClonar) {
+        this.nombre = pokemonClonar.getNombre();
+        this.tipo = pokemonClonar.getTipo();
+        this.vidaMaxima = pokemonClonar.getVidaMaxima();
+        this.vidaActual = pokemonClonar.getVidaActual();
+        this.defensa = pokemonClonar.getDefensa();
+        this.estado = pokemonClonar.getEstado();
+        this.movimientos = new ArrayList<>();
+    }
     
     // Método para añadir movimientos a un pokemon (hasta un máximo de 4)
     
     public void agregarMovimiento(Movimiento movimiento) {
         if (movimientos.size() < 4) {
-            movimientos.add(movimiento.getNombre());
+            movimientos.add(movimiento);
         }
     }
     
@@ -132,7 +141,16 @@ public class Pokemon {
     	this.estado = estado;
     	}
 
-    public List<String> getMovimientos() {
+    public List<Movimiento> getMovimientos() {
     	return movimientos;
     	}
+
+
+	@Override
+	public String toString() {
+		return "\n\tPokemon: " + nombre + "\n\t\tTipo: " + tipo + "\n\t\tVida: " + vidaActual + "/" + vidaMaxima + "\n\t\tDefensa: " + defensa + "\n\t\tEstado: " + estado + "\n\t\tMovimientos: " + movimientos;
+	}
+    
+    
+    
     }

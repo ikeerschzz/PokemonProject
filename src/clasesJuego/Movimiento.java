@@ -41,4 +41,14 @@ public class Movimiento {
     public void setPotencia(int potencia) {
     	this.potencia = potencia;
     	}
+
+
+
+	@Override
+	public String toString() {
+		return "\n\t\t\t" + nombre + "\n\t\t\tTipo: " + tipo + "\n\t\t\tPotencia: " + potencia;
+	}
+    
+    
+    
 }

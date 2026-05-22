@@ -1,6 +1,7 @@
 package clasesJuego;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class Entrenador {
@@ -24,9 +25,10 @@ public class Entrenador {
 
 	public void agregarPokemon(Pokemon pokemon) {
 		if (equipo.size() < 6) {
-			equipo.add(pokemon);
+			Pokemon pokemonAnadido = new Pokemon(pokemon);
+			equipo.add(pokemonAnadido);
 			if (pokemonActivo == null) {
-				pokemonActivo = pokemon;
+				pokemonActivo = pokemonAnadido;
 			}
 		}
 	}
@@ -114,6 +116,10 @@ public class Entrenador {
 		}
 
 	}
+	
+	public Pokemon devolverUltimoPokemon() {
+		return equipo.getLast();
+	}
 
 	// Getters y setters de la información del Entrenador
 
@@ -143,5 +149,18 @@ public class Entrenador {
 
 	public void setRango(char rango) {
 		this.rango = rango;
+	}
+	
+	// Método toString()
+
+	@Override
+	public String toString() {
+		
+		/*List<Pokemon> listaPokemon = new ArrayList<Pokemon>();
+		for (int i = 0; i < getEquipo().size(); i++) {
+			listaPokemon.add(getEquipo().get(i));
+		}*/
+		
+		return "Equipo pokémon: " + equipo  + "\nRango: "+ rango;
 	}
 }

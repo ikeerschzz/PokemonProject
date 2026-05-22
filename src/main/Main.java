@@ -168,21 +168,27 @@ public class Main {
 						
 						System.out.println("¿Qué pokemon quieres añadir a tu equipo? (1-18)");
 						int eleccion = input.nextInt();
+						input.nextLine();
 						entrenador1.agregarPokemon(listaPokemon.get(eleccion-1));
 						
 						// Añadir movimientos
 						
-						for (int i = 0; i < 4; i++) {
-							int random = (int) Math.random()*listaMovimientos.size()-1;
-							if (!entrenador1.getEquipo().get(entrenador1.getEquipo().size()-1).getMovimientos().contains(listaMovimientos.get(random))) {
-								entrenador1.getEquipo().get(entrenador1.getEquipo().size()-1).agregarMovimiento(listaMovimientos.get(random));
-							} else {
-								i--;
-							}
-							
+						List<Movimiento> aux = new ArrayList<Movimiento>(listaMovimientos);
+						for(int i = 0; i < 4; i++) {
+							int random = (int)(Math.random() * aux.size());;
+							entrenador1.getEquipo().getLast().agregarMovimiento(aux.get(random));
+							aux.remove(aux.get(random));
 						}
 						
-						System.out.println(listaPokemon.get(eleccion-1).getNombre() + " añadido al equipo de " + nombreUsu1 + ". Se le han asignado movimientos aleatorios");
+						
+						/* do {
+							int random = (int) Math.random()*(listaMovimientos.size()-1);
+							if (!entrenador1.devolverUltimoPokemon().getMovimientos().contains(listaMovimientos.get(random))) {
+								entrenador1.devolverUltimoPokemon().agregarMovimiento(listaMovimientos.get(random));
+							}
+						} while (listaMovimientos.size() <= 4); */
+						
+						System.out.println(entrenador1.devolverUltimoPokemon().getNombre() + " añadido al equipo de " + nombreUsu1 + ". Se le han asignado movimientos aleatorios");
 					}
 					
 					else if (añadirPokemon == 2) {
@@ -200,14 +206,21 @@ public class Main {
 						
 						// Añadir movimientos
 						
-						for (int i = 0; i < 4; i++) {
-							int random = (int) Math.random()*listaMovimientos.size()-1;
-							if (!entrenador2.getEquipo().get(entrenador2.getEquipo().size()-1).getMovimientos().contains(listaMovimientos.get(random))) {
-								entrenador2.getEquipo().get(entrenador2.getEquipo().size()-1).agregarMovimiento(listaMovimientos.get(random));
-							} else {
-								i--;
-							}
+						
+						List<Movimiento> aux = new ArrayList<Movimiento>(listaMovimientos);
+						for(int i = 0; i < 4; i++) {
+							int random = (int)(Math.random() * aux.size());
+							entrenador2.getEquipo().getLast().agregarMovimiento(aux.get(random));
+							aux.remove(aux.get(random));
 						}
+						
+						
+						/* while (listaMovimientos.size() <= 4) {
+							int random = (int) Math.random()*(listaMovimientos.size()-1);
+							if (!entrenador2.devolverUltimoPokemon().getMovimientos().contains(listaMovimientos.get(random))) {
+								entrenador2.devolverUltimoPokemon().agregarMovimiento(listaMovimientos.get(random));
+							}
+						} */
 						
 						System.out.println(listaPokemon.get(eleccion-1).getNombre() + " añadido al equipo de " + nombreUsu2 + ". Se le han asignado movimientos aleatorios");
 					}
@@ -266,8 +279,22 @@ public class Main {
 					
 				case 3:
 					
+					System.out.println("De qué entrenador quieres ver su información? " + nombreUsu1 + " o " + nombreUsu2 + "? (1 o 2)");
+					int verInfo = input.nextInt();
 					
-				
+					if (verInfo == 1) {
+						System.out.println("Información de " + nombreUsu1);
+						System.out.println(entrenador1);
+					}
+					else if(verInfo == 2) {
+						System.out.println("Información de " + nombreUsu2);
+						System.out.println(entrenador2);
+					}
+					else {
+						System.out.println("Número de entrenador no válido");
+					}
+					
+					
 				}
 				
 			} while (opcion != 0);
