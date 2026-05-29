@@ -46,9 +46,9 @@ public class Pokemon {
     // Método para reducir el daño teniendo en cuenta la compatibilidad de tipos
     // También debilita pokemons si el daño causado es mayor a la vida actual
     
-    public void recibirDano(Movimiento movimiento, Combate turno) {
+    public void recibirDano(Movimiento movimiento, Combate combate) {
     	
-    	int danioCausado = turno.calcularDanioTurno(movimiento, this);
+    	int danioCausado = combate.calcularDanioTurno(movimiento, this);
     	
     	if (danioCausado == 0) {
     		System.out.println(this.getNombre() + " es inmune al movimiento " + movimiento.getNombre());	
@@ -73,6 +73,9 @@ public class Pokemon {
     public void curarVida(Pokemon pokemonCurado, int vida) {
     	
     	pokemonCurado.setVidaActual(pokemonCurado.getVidaActual() + vida);
+    	if(pokemonCurado.getVidaActual() > pokemonCurado.getVidaMaxima()) {
+    		pokemonCurado.setVidaActual(pokemonCurado.getVidaMaxima());
+    	}
     	
     }
     

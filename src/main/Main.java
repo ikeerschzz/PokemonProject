@@ -2,9 +2,9 @@ package main;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 import java.util.Scanner;
 
+import clasesJuego.Combate;
 import clasesJuego.Entrenador;
 import clasesJuego.Estado;
 import clasesJuego.Movimiento;
@@ -145,8 +145,46 @@ public class Main {
 				case 0:
 					
 					if(entrenador1.getEquipo().isEmpty() || entrenador2.getEquipo().isEmpty()) {
+						
 						opcion = -1;
 						System.out.println("Al menos uno de los dos equipos no dispone de ningún pokemon");
+						
+					}
+					
+					else {
+						
+						System.out.println("Comencemos el combate!");
+						System.out.println("Equipo de " + nombreUsu1 + ":");
+						System.out.println(entrenador1.getEquipo());
+						System.out.println();
+						System.out.println("Equipo de " + nombreUsu2 + ":");
+						System.out.println(entrenador2.getEquipo());
+						
+						Combate combate = new Combate(entrenador1, entrenador2);
+						
+						do {
+							
+							if(combate.getTurnoActual() == 1) {
+								
+								realizarTurnoAtaque(entrenador1, entrenador2, input, combate);
+								System.out.println("Siguiente turno! Es el turno de " + nombreUsu2);
+								combate.setTurnoActual(2);
+								
+							}
+							
+							else if (combate.getTurnoActual() == 2){
+								
+								realizarTurnoAtaque(entrenador2, entrenador1, input, combate);
+								System.out.println("Siguiente turno! Es el turno de " + nombreUsu1);
+								combate.setTurnoActual(1);
+								
+							}
+							
+						} while (!combate.detectarFinalCombate(entrenador1) || !combate.detectarFinalCombate(entrenador2));
+						
+						combate.determinarGanador();
+						System.out.println("El ganador del combate es: " + combate.getGanador() + ". Subiendo de rango...");
+						
 					}
 					
 					break;
@@ -250,8 +288,9 @@ public class Main {
 						
 						System.out.println("¿Qué pokemon quieres eliminar del equipo de " + nombreUsu1 + "? (1-" + entrenador1.getEquipo().size() + ")");
 						int eleccion = input.nextInt();
+						System.out.println(entrenador1.getEquipo().get(eleccion-1).getNombre() + " eliminado del equipo de " + nombreUsu1);
 						entrenador1.getEquipo().remove(eleccion-1);
-						System.out.println(entrenador1.getEquipo().get(eleccion).getNombre() + " eliminado del equipo de " + nombreUsu1);
+						
 
 					}
 					
@@ -266,9 +305,9 @@ public class Main {
 						
 						System.out.println("¿Qué pokemon quieres eliminar del equipo de " + nombreUsu2 + "? (1-" + entrenador2.getEquipo().size() + ")");
 						int eleccion = input.nextInt();
+						System.out.println(entrenador2.getEquipo().get(eleccion-1).getNombre() + " eliminado del equipo de " + nombreUsu2);
 						entrenador2.getEquipo().remove(eleccion-1);
-						System.out.println(entrenador2.getEquipo().get(eleccion).getNombre() + " eliminador del equipo de " + nombreUsu2);
-
+						
 					}
 					
 					else {
@@ -286,14 +325,15 @@ public class Main {
 						System.out.println("Información de " + nombreUsu1);
 						System.out.println(entrenador1);
 					}
+					
 					else if(verInfo == 2) {
 						System.out.println("Información de " + nombreUsu2);
 						System.out.println(entrenador2);
 					}
+					
 					else {
 						System.out.println("Número de entrenador no válido");
 					}
-					
 					
 				}
 				
@@ -302,6 +342,76 @@ public class Main {
 		}
 		
 	}
+	
+	public static void realizarTurnoAtaque(Entrenador entrenadorAtaca, Entrenador entrenadorRecibe, Scanner input, Combate combate) {
+    	
+    	if (entrenadorAtaca.getPokemonActivo().getEstado() == Estado.DEBILITADO) {
+    		System.out.println("Este pokemon está debilitado, debes cambiar a otro");
+    		System.out.println("Pokemons disponibles: ");
+    		System.out.println(entrenadorAtaca.getEquipo());
+    		System.out.println("¿Que pokemon deseas sacar a combatir? ");
+    		int eleccion = input.nextInt();
+    		
+    		entrenadorAtaca.setPokemonActivo(entrenadorAtaca.getEquipo().get(eleccion-1));
+    		System.out.println(entrenadorAtaca.getEquipo().get(eleccion-1) + "! A combatir!");
+    	}
+    	
+    	System.out.println("MENÚ DE TURNO");
+    	System.out.println("1) - Atacar");
+    	System.out.println("2) - Cambiar Pokemon");
+    	System.out.println("3) - Curar vida");
+    	
+    	int opcion = input.nextInt();
+    	
+    	switch (opcion) {
+			
+    	
+    		case 1:
+    			
+    			if (entrenadorAtaca.getPokemonActivo().getEstado() != Estado.DEBILITADO) {
+    				
+    				System.out.println("Movimientos de " + entrenadorAtaca.getPokemonActivo().getNombre() + ":");
+        	    	System.out.println(entrenadorAtaca.getPokemonActivo().getMovimientos());
+        	    	System.out.println("¿Qué movimiento deseas utilizar contra el " + entrenadorRecibe.getPokemonActivo().getNombre() + " enemigo? (1 - 4)");
+        	    	int eleccion = input.nextInt();
+        	    	Movimiento movimientoAtaque = entrenadorAtaca.getPokemonActivo().getMovimientos().get(eleccion-1);
+        	    	entrenadorRecibe.getPokemonActivo().recibirDano(movimientoAtaque, combate);
+        	    	break;
+        	    	
+    			} else {
+    				
+    				System.out.println("El pokemon está debilitado, debes cambiar.");
+    				break;
+    				
+    			}
+    	    	
+    			
+    		case 2:
+    			
+    			System.out.println("Tu equipo: ");
+    			System.out.println(entrenadorAtaca.getEquipo());
+    			System.out.println("¿A qué pokemon quieres cambiar? (1 - " + entrenadorAtaca.getEquipo().size() + ")");
+    			int pokemonCambio = input.nextInt();
+    			
+    			Pokemon pokemonChange = entrenadorAtaca.getEquipo().get(pokemonCambio-1);
+    			entrenadorAtaca.cambiarPokemon(entrenadorAtaca.getPokemonActivo(), pokemonChange);
+    			break;
+    			
+    		case 3:
+    			
+    			System.out.println("¿Cuanta vida quieres curar a " + entrenadorAtaca.getPokemonActivo().getNombre() + "?");
+    			int vidaCurada = input.nextInt();
+    			entrenadorAtaca.getPokemonActivo().curarVida(entrenadorAtaca.getPokemonActivo(), vidaCurada);
+    			break;
+			
+    		default:
+    			
+    			System.out.println("Opción no válida");
+			
+    	}
+    	
+    	
+    }
 		
 
 }

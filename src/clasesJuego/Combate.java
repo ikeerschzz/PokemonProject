@@ -1,5 +1,7 @@
 package clasesJuego;
 
+import java.util.Scanner;
+
 public class Combate {
 
     private Entrenador entrenador1;
@@ -16,14 +18,6 @@ public class Combate {
         this.ganador = null;
     }
     
-    
-    public void realizarTurnoAtaque(Pokemon pokemon) {
-    	
-    	if(pokemon.getEstado() == Estado.DEBILITADO) {
-    		System.out.println("Este pokemon está debilitado");
-    	}
-    	
-    }
     
     // Calcula el daño teniendo en cuenta la compatibilidad de tipos
     
@@ -72,8 +66,10 @@ public class Combate {
     	
     	if (detectarFinalCombate(entrenador1)) {
     		ganador = entrenador2.getNombre();
+    		entrenador2.subirRango();
     	} else if (detectarFinalCombate(entrenador2)) {
     		ganador = entrenador1.getNombre();
+    		entrenador1.subirRango();
     	} else {
     		ganador = null;
     	}

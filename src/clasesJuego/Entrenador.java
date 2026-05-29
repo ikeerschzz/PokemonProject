@@ -42,11 +42,19 @@ public class Entrenador {
 			System.out.println(pokemonActual.getNombre() + " vuelve! Adelante, " + pokemonCambio.getNombre());
 			pokemonActivo = pokemonCambio;
 
-		} else if (pokemonCambio.getEstado() == Estado.DEBILITADO) {
+		}
+		
+		else if (pokemonCambio.getEstado() == Estado.DEBILITADO) {
+			
 			System.out.println(pokemonCambio.getNombre() + " está debilitado, no puede luchar");
-		} else if (pokemonActual == pokemonCambio) {
+			
+		}
+		
+		else if (pokemonActual == pokemonCambio) {
+			
 			System.out.println("Ese pokemon ya está en el campo de batalla. Elige otro!");
 		}
+		
 	}
 
 	public Pokemon devolverPokemon() {
@@ -149,6 +157,14 @@ public class Entrenador {
 
 	public void setRango(char rango) {
 		this.rango = rango;
+	}
+	
+	public char[] getRangos() {
+		return rangos;
+	}
+
+	public void setRangos(char[] rangos) {
+		this.rangos = rangos;
 	}
 	
 	// Método toString()
