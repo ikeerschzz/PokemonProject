@@ -66,9 +66,11 @@ public class Combate {
     	
     	if (detectarFinalCombate(entrenador1)) {
     		ganador = entrenador2.getNombre();
+    		System.out.println("El ganador del combate es: " + ganador + ".");
     		entrenador2.subirRango();
     	} else if (detectarFinalCombate(entrenador2)) {
     		ganador = entrenador1.getNombre();
+    		System.out.println("El ganador del combate es: " + ganador + ".");
     		entrenador1.subirRango();
     	} else {
     		ganador = null;

@@ -132,6 +132,14 @@ public class Main {
 			
 			do {
 				
+				for(Pokemon p : entrenador1.getEquipo()) {
+					p.reiniciarEstadoActivo(p);
+				}
+				
+				for(Pokemon p : entrenador2.getEquipo()) {
+					p.reiniciarEstadoActivo(p);
+				}
+				
 				System.out.println("--- MENU ---");
 				System.out.println("0 - Comenzar combate");
 				System.out.println("1 - Añadir pokemon a un equipo");
@@ -139,6 +147,7 @@ public class Main {
 				System.out.println("3 - Mostrar información");
 				
 				opcion = input.nextInt();
+				
 				
 				switch (opcion) {
 				
@@ -162,28 +171,46 @@ public class Main {
 						
 						Combate combate = new Combate(entrenador1, entrenador2);
 						
-						do {
+						while (true) {
 							
 							if(combate.getTurnoActual() == 1) {
-								
-								realizarTurnoAtaque(entrenador1, entrenador2, input, combate);
-								System.out.println("Siguiente turno! Es el turno de " + nombreUsu2);
-								combate.setTurnoActual(2);
+									
+									realizarTurnoAtaque(entrenador1, entrenador2, input, combate);
+									
+									
+									if (combate.detectarFinalCombate(entrenador2)) {
+										
+										break;
+										
+									}
+									
+									System.out.println("Siguiente turno! Es el turno de " + nombreUsu2);
+									combate.setTurnoActual(2);
 								
 							}
 							
 							else if (combate.getTurnoActual() == 2){
 								
-								realizarTurnoAtaque(entrenador2, entrenador1, input, combate);
-								System.out.println("Siguiente turno! Es el turno de " + nombreUsu1);
-								combate.setTurnoActual(1);
+						    	
+						    		realizarTurnoAtaque(entrenador2, entrenador1, input, combate);
+									
+									
+									if (combate.detectarFinalCombate(entrenador1)) {
+										
+										break;
+										
+									}
+									
+									System.out.println("Siguiente turno! Es el turno de " + nombreUsu1);
+									combate.setTurnoActual(1);
+
 								
 							}
 							
-						} while (!combate.detectarFinalCombate(entrenador1) || !combate.detectarFinalCombate(entrenador2));
+						}
 						
 						combate.determinarGanador();
-						System.out.println("El ganador del combate es: " + combate.getGanador() + ". Subiendo de rango...");
+						
 						
 					}
 					
@@ -356,6 +383,7 @@ public class Main {
     		System.out.println(entrenadorAtaca.getEquipo().get(eleccion-1) + "! A combatir!");
     	}
     	
+
     	System.out.println("MENÚ DE TURNO");
     	System.out.println("1) - Atacar");
     	System.out.println("2) - Cambiar Pokemon");

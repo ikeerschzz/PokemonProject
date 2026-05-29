@@ -30,6 +30,13 @@ public class Entrenador {
 			if (pokemonActivo == null) {
 				pokemonActivo = pokemonAnadido;
 			}
+			
+		}
+		
+		else if (equipo.size() == 6) {
+			
+			System.out.println("El equipo ya está lleno!");
+			
 		}
 	}
 
@@ -100,7 +107,7 @@ public class Entrenador {
 			}
 			pos++;
 			rango = rangos[pos];
-			System.out.println("Has subido al rango " + rango);
+			System.out.println(this.getNombre() + " ha subido al rango " + rango);
 		}
 
 	}

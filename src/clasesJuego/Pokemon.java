@@ -91,6 +91,7 @@ public class Pokemon {
     
     public void reiniciarEstadoActivo (Pokemon pokemon) {
     	pokemon.setEstado(Estado.ACTIVO);
+    	pokemon.setVidaActual(pokemon.getVidaMaxima());
     }
     
     
