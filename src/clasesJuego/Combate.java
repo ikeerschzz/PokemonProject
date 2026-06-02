@@ -1,6 +1,5 @@
 package clasesJuego;
 
-import java.util.Scanner;
 
 public class Combate {
 

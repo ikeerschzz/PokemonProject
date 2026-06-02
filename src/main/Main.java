@@ -304,7 +304,7 @@ public class Main {
 					System.out.println("A qué entrenador quieres quitarle un pokemon? A " + nombreUsu1 + " o a " + nombreUsu2 + "? (1 o 2)");
 					int eliminarPokemon = input.nextInt();
 					
-					if (eliminarPokemon == 1) {
+					if (eliminarPokemon == 1 && !entrenador1.getEquipo().isEmpty()) {
 						
 						System.out.println("Pokemons de " + nombreUsu1 + ":");
 						for (int i = 1; i < entrenador1.getEquipo().size() + 1; i++) {
@@ -321,7 +321,8 @@ public class Main {
 
 					}
 					
-					else if (eliminarPokemon == 2) {
+					
+					else if (eliminarPokemon == 2 && !entrenador2.getEquipo().isEmpty()) {
 						
 						System.out.println("Pokemons de " + nombreUsu2 + ":");
 						for (int i = 1; i < entrenador2.getEquipo().size() + 1; i++) {
@@ -338,7 +339,7 @@ public class Main {
 					}
 					
 					else {
-						System.out.println("Nº de pokemon no válido");
+						System.out.println("Error: O has seleccionado una opción inválida o el equipo estaba vacío");
 					}
 					
 					break;
